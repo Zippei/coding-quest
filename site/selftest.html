@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关卡自检</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:24px;max-width:1100px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+.ok{color:#2e7d32}.bad{color:#b3261e;font-weight:600}pre{margin:0;white-space:pre-wrap;font-size:13px}
+button{font:inherit;padding:8px 14px;margin:0 6px 6px 0}
+</style>
+</head>
+<body>
+<h1>关卡自检</h1>
+<p>用网页里真实的运行环境把每一关跑一遍：写代码 / 找 bug 关要求参考答案通过、初始代码不通过；猜输出关核对“和真实输出一样的选项必须是正确答案”。Java 和 C++ 第一次要加载编译器，比较慢。</p>
+<p id="btns"></p>
+<p id="sum"></p>
+<table><thead><tr><th>关卡</th><th>结果</th><th>说明</th></tr></thead><tbody id="rows"></tbody></table>
+<script src="runners.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const optText = o => { o = o.trim(); if (o.startsWith('`') && o.endsWith('`')) o = o.slice(1, -1); return o.replace(/\\n/g, '\n') };
+window.RESULTS = { done: false, fails: [], total: 0 };
+async function check(lang) {
+  const data = await (await fetch(`data/${lang}.json`)).json();
+  const R = Runners.create(lang, data);
+  addEventListener('runner-status', e => { if (e.detail.lang === lang) $('#sum').textContent = e.detail.status });
+  await R.warm();
+  for (const L of data.levels) {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${lang} ${L.id} ${esc(L.t)}（${L.type}）</td><td>…</td><td></td>`;
+    $('#rows').prepend(row);
+    const probs = [];
+    try {
+      if (L.type === 'quiz') {
+        if (L.code && lang !== 'python' && lang !== 'sql') {
+          const r = await R.run({ level: L, code: L.code, mode: 'run', inputs: L.inp });
+          const out = Runners.norm(r.out || '');
+          const hits = L.opts.map((o, i) => Runners.norm(optText(o)) === out ? i : -1).filter(i => i >= 0);
+          if (r.err) probs.push('代码报错：' + r.err.type + ' ' + r.err.msg);
+          else if (hits.length && !hits.includes(L.ans)) probs.push(`真实输出 ${JSON.stringify(out)} 对应的不是正确选项`);
+          else if (!hits.length && L.opts.some(o => o.trim().startsWith('`'))) probs.push(`没有选项和真实输出一致（注意核对）：${JSON.stringify(out)}`);
+        }
+      } else {
+        const a = await R.run({ level: L, code: L.sol, mode: 'check', inputs: L.inp });
+        if (!a.ok) probs.push('参考答案没通过：' + (a.fail || '') + (a.err ? ' ' + a.err.type + ': ' + a.err.msg : ''));
+        const b = await R.run({ level: L, code: L.start, mode: 'check', inputs: L.inp });
+        if (b.ok) probs.push('初始代码直接通过了');
+        if (L.ex && lang !== 'python' && lang !== 'sql') {
+          const c = await R.run({ level: L, code: L.ex, mode: 'run', inputs: L.inp });
+          if (c.err && L.type !== 'fix') probs.push('例子报错：' + c.err.type + ' ' + c.err.msg);
+        }
+      }
+    } catch (e) { probs.push('异常：' + e.message) }
+    RESULTS.total++;
+    if (probs.length) RESULTS.fails.push(`${lang} ${L.id} ${L.t}：${probs.join('；')}`);
+    row.children[1].innerHTML = probs.length ? '<span class="bad">有问题</span>' : '<span class="ok">通过</span>';
+    row.children[2].innerHTML = `<pre>${esc(probs.join('\n'))}</pre>`;
+  }
+}
+async function go(langs) {
+  RESULTS.done = false;
+  for (const l of langs) { try { await check(l) } catch (e) { RESULTS.fails.push(`${l} 加载失败：${e.message}`) } }
+  RESULTS.done = true;
+  $('#sum').textContent = `完成：${RESULTS.total} 关，有问题 ${RESULTS.fails.length} 关。`;
+}
+fetch('data/courses.json').then(r => r.json()).then(cs => {
+  const langs = cs.filter(c => c.levels).map(c => c.lang);
+  $('#btns').innerHTML = langs.map(l => `<button data-l="${l}">只测 ${l}</button>`).join('') + '<button data-l="*">全部</button>';
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go(b.dataset.l === '*' ? langs : [b.dataset.l]));
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q) go(q === 'all' ? langs : q.split(','));
+});
+</script>
+</body>
+</html>

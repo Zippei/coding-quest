@@ -1,0 +1,205 @@
+/* VOICE: 闯关游戏，鼓励但不幼稚；每门语言像进了一个不同的主题馆
+   IDEA: 每门语言一张自己的地图：Python 小蛇、JS 电路板、SQL 证据墙、Java 咖啡集章卡、C++ 赛道
+   PICTURE: 课程首页的整张地图；入口页的五张语言卡各自带缩略插画
+   COLOUR and TYPE: 每门语言取自己的标志色（Python 蓝黄、JS 黄黑、SQL 红线证据墙、Java 咖啡橙、C++ 深蓝赛道）；思源黑体正文 + JetBrains Mono 代码，标题按主题换字体
+   LAYOUT: 顶部主题色信息带，下面是主画面；关卡页左讲解右编辑器，窄屏上下堆叠 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f8,#0f1216);--ink:light-dark(#171b21,#e7eaee);--mut:light-dark(#5d6570,#99a3ae);
+--card:light-dark(#ffffff,#181c22);--line:light-dark(#dfe3e8,#2a313a);--soft:light-dark(#eef0f3,#151a20);
+--code:light-dark(#f7f8fa,#0b0f14);--band:#15181d;--band-ink:#ffffff;--band-mut:#b9c0c8;
+--accent:#ffd43b;--accent-ink:#1d1a0c;--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdeceb,#3a1715);
+--task:light-dark(#fff5c7,#2e2810);--title:"ZCOOL KuaiLe";
+--k:light-dark(#7a3eb1,#c792ea);--s:light-dark(#2f7d32,#a5d6a7);--n:light-dark(#b85c00,#f7a15c);--c:light-dark(#8a939c,#6b7682);--fn:light-dark(#1f5fa8,#82b1ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-course=python]{--bg:light-dark(#ffffff,#0e1620);--band:light-dark(#2b5b84,#16304a);--band-mut:#cfe0ee;--accent:#ffd43b;--accent-ink:#1d1a0c;--title:"ZCOOL KuaiLe";--task:light-dark(#fff5c7,#2e2810)}
+body[data-course=javascript]{color-scheme:dark;--bg:#16161a;--ink:#ecebe6;--mut:#9d9da3;--card:#1f1f25;--line:#30303a;--soft:#22222a;--code:#101014;--band:#0c0c0f;--band-mut:#a9a9ae;
+  --accent:#f7df1e;--accent-ink:#111;--task:#2a2711;--title:"ZCOOL QingKe HuangYou";--trace:#34343e;--grid:#2b2b34;--badbg:#3a1715;--bad:#ff8a80;
+  --k:#ff7ab2;--s:#f7df1e;--n:#7ee0ff;--c:#6c6c78;--fn:#9cf0a8}
+body[data-course=sql]{color-scheme:dark;--bg:#262a31;--ink:#f1ede4;--mut:#a9a59b;--card:#2e333b;--line:#40464f;--soft:#2a2f36;--code:#1c1f24;--band:#1b1e23;--band-mut:#bdb7aa;
+  --accent:#d63a3a;--accent-ink:#fff;--task:#3a2f22;--title:"ZCOOL XiaoWei";--string-off:#6b6f78;--paper:#f6f3ea;--card-line:#cfc8b6;--badbg:#3f1c1c;--bad:#ff9b8f;
+  --k:#ff8f6b;--s:#e8d48b;--n:#8fd3c7;--c:#7a7f88;--fn:#f1ede4}
+body[data-course=java]{--bg:light-dark(#fbf8f4,#1b1410);--ink:light-dark(#2b1d14,#f1e7dc);--mut:light-dark(#7a6a5d,#b5a596);--card:light-dark(#ffffff,#251b15);--line:light-dark(#eadfd3,#3a2c22);
+  --soft:light-dark(#f4ece3,#211812);--code:light-dark(#fdfaf6,#140e0b);--band:#3b2418;--band-mut:#e3cdb8;--accent:#e76f00;--accent-ink:#fff;--task:light-dark(#fff0de,#33230f);--title:"ZCOOL XiaoWei";
+  --k:light-dark(#b34700,#ffa657);--s:light-dark(#2f6f8f,#8ecae6);--n:light-dark(#8a4fbf,#d2a8ff);--fn:light-dark(#5382a1,#9fc3dc)}
+body[data-course=cpp]{--bg:light-dark(#eef1f4,#111417);--card:light-dark(#ffffff,#1a1e23);--band:#17222e;--band-mut:#b8c7d6;--accent:#4aa3e8;--accent-ink:#06121f;--asphalt:light-dark(#3d4249,#2c3036);
+  --task:light-dark(#e3f0fb,#14283a);--title:"ZCOOL QingKe HuangYou";--k:light-dark(#00599c,#6cb6ff);--fn:light-dark(#a83232,#ff9b9b)}
+*{box-sizing:border-box;min-width:0;font-variant-ligatures:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+body[data-course=sql]{background:radial-gradient(circle at 20% 10%,#2d323a,transparent 60%),#24282f}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.ghost{background:transparent;color:var(--band-ink);border-color:rgba(255,255,255,.35)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--band);color:var(--band-ink);padding:18px 0 22px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}
+.brand{font:400 22px/1 var(--title),"ZCOOL KuaiLe",sans-serif;color:var(--band-ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand b{color:var(--accent);font-weight:400}
+.navl{color:var(--band-mut);text-decoration:none;font-size:15px;padding:10px 8px;border-radius:8px}
+.navl:hover{color:var(--band-ink)}
+h1{font:400 clamp(36px,6vw,56px)/1.05 var(--title),"ZCOOL KuaiLe",sans-serif;margin:18px 0 0;color:var(--accent);text-wrap:balance}
+.sub{margin:10px 0 0;color:var(--band-mut);max-width:62ch}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.stat b{display:block;font:600 26px/1.15 "JetBrains Mono",monospace;color:var(--band-ink);white-space:nowrap}
+.stat span{font-size:13px;color:var(--band-mut)}
+.track{height:10px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-top:18px}
+.track i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .6s}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.sw{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--band-mut);font-size:14px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.pys{font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12);color:var(--band-mut);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pys.ok{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.pys.bad{background:#b3261e;color:#fff;cursor:pointer}
+.sec{padding:clamp(28px,4vw,52px) 0}
+.sec h2{font:400 clamp(26px,3.4vw,36px)/1.15 var(--title),"ZCOOL KuaiLe",sans-serif;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
+/* 入口页 */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:8px 0 10px}
+.term{background:#0b0d10;border-radius:14px;border:1px solid #2a2f36;font:15px/1.7 "JetBrains Mono",monospace;color:#d7dce2;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.term .bar{display:flex;gap:6px;padding:10px 12px;background:#15181d}.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a3f46}
+.term pre{margin:0;padding:14px 18px;min-height:178px;white-space:pre-wrap}
+.term .p{color:#7ee787}.term .o{color:#ffd43b}
+.cursor{display:inline-block;width:8px;height:1.1em;background:#d7dce2;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pick button{border-radius:99px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:22px}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,226px),1fr));gap:16px}
+.lang{position:relative;border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column;min-height:300px;text-align:left;padding:0;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.lang:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.lang.rec{outline:4px solid var(--ink);outline-offset:3px}
+.lang .art{height:118px;display:block}
+.lang .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lang h3{margin:0;font:700 24px/1.1 "JetBrains Mono",monospace}
+.lang p{margin:0;font-size:14.5px;opacity:.9}
+.lang .meta{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;opacity:.85;gap:8px;flex-wrap:wrap}
+.lang .pbar{height:6px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}.lang .pbar i{display:block;height:100%;background:currentColor}
+.lang.python{background:#2b5b84}.lang.javascript{background:#16161a;color:#f7df1e}.lang.sql{background:#2b2f36;color:#f6f3ea}.lang.java{background:#3b2418;color:#ffd7b0}.lang.cpp{background:#17222e;color:#9fd4ff}
+.dots{letter-spacing:2px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px}
+tr.me td{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.scroll{overflow-x:auto}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font:600 28px/1.15 "JetBrains Mono",monospace}
+.tile span{color:var(--mut);font-size:14px}
+.foot{color:var(--mut);font-size:14px;padding:28px 0 40px;border-top:1px solid var(--line);margin-top:20px}
+/* 语言介绍页 */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{margin:0 0 10px;font-size:18px}
+.box ul{margin:0;padding-left:1.2em}.box li{margin:4px 0}
+.pros li::marker{content:"＋ ";color:#2e7d32}.cons li::marker{content:"－ ";color:var(--bad)}
+.uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.use{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.use b{display:block;margin-bottom:2px}
+.hello{background:var(--code);border-radius:12px;padding:14px 16px;font:15px/1.6 "JetBrains Mono",monospace;overflow-x:auto;margin:0}
+/* 地图 */
+.mapw{max-width:1240px;margin:0 auto;padding:10px max(3vw,8px) 8px}
+#map-svg{display:block;width:100%;overflow:visible}
+.chl{font:500 15px "Noto Sans SC",sans-serif;fill:var(--ink)}
+.chc{font:500 13px "Noto Sans SC",sans-serif;fill:var(--mut)}
+.nd{cursor:pointer;outline:none}.nd.lock{cursor:not-allowed}
+.nd .hit{fill:transparent}
+.nd:focus-visible .hit{stroke:var(--accent);stroke-width:3}
+.nd text{font:600 13px "JetBrains Mono",monospace;text-anchor:middle;pointer-events:none;fill:var(--mut)}
+.nd .dot{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:4 3}
+.nd.open .dot{stroke:var(--accent);stroke-dasharray:none;stroke-width:2.5}.nd.open text{fill:var(--ink)}
+.nd.done .dot{fill:#fff;stroke:#2b5b84;stroke-width:2;stroke-dasharray:none}.nd.done text{fill:#2b5b84}
+.nd:hover .dot,.nd:hover .chip,.nd:hover .card,.nd:hover .slot{stroke-width:3.5}
+body[data-course=cpp] .nd.done .dot{stroke:#00599c}body[data-course=cpp] .nd.done text{fill:#00599c}
+body[data-course=cpp] .nd .dot{fill:#fff}
+.chip{fill:#1f1f25;stroke:var(--trace);stroke-width:2}.nd.open .chip{stroke:#f7df1e}.nd.done .chip{fill:#f7df1e;stroke:#f7df1e}.nd.done text{fill:#111}
+body[data-course=javascript] .nd.open text{fill:#f7df1e}
+.card{fill:var(--paper);stroke:#bdb5a1;stroke-width:1}.nd.lock .card{fill:#8d8a82}
+.cardno{font:700 18px "Noto Serif SC",serif!important;fill:#3a352b!important}
+.stamp{font:700 15px "Noto Serif SC",serif!important;fill:#d63a3a!important;text-anchor:middle}
+.stampcard{fill:light-dark(#fffaf3,#2a1e17);stroke:light-dark(#e6d2bd,#4a3426);stroke-width:1.5}
+.stampcard-in{stroke:light-dark(#efdfcd,#3e2c21);stroke-dasharray:5 4}
+.slot{fill:none;stroke:light-dark(#d8c3ad,#5a4434);stroke-width:2;stroke-dasharray:4 4}.nd.open .slot{stroke:#e76f00;stroke-dasharray:none}
+.anim-tongue{transform-origin:20px 0;animation:flick 3s infinite}
+@keyframes flick{0%,78%,100%{transform:scaleX(0)}84%,94%{transform:scaleX(1)}}
+.anim-current{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-40}}
+.anim-spark,.anim-glass,.anim-steam{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.anim-exhaust{animation:puff 1s ease-out infinite}@keyframes puff{from{opacity:.9}to{opacity:0;transform:translateX(-8px)}}
+.credit{font-size:13px;color:var(--mut);margin:4px 0 0}
+/* 关卡页 */
+.pbar2{background:var(--band);color:var(--band-ink);padding:10px max(3vw,12px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.crumb{flex:1;font-size:14px;color:var(--band-mut)}.crumb b{color:var(--band-ink);font-weight:500}
+.pgrid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;padding:24px max(3vw,14px) 48px;align-items:start}
+.lesson h2{font:400 clamp(30px,4vw,40px)/1.1 var(--title),"ZCOOL KuaiLe",sans-serif;margin:0 0 14px;text-wrap:balance}
+.lesson h2 small{font:600 15px "JetBrains Mono",monospace;color:var(--mut);margin-right:10px;vertical-align:middle}
+.kind{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mut);margin-bottom:10px}
+.lesson p,.lesson li{max-width:68ch}.lesson p{margin:0 0 12px}.lesson ul{margin:0 0 12px;padding-left:1.3em}
+.ex{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0;background:var(--card)}
+.ex pre{margin:0;padding:12px 14px;background:var(--code);font:14px/1.6 "JetBrains Mono",monospace;overflow-x:auto}
+.exh{font-size:13px;color:var(--mut);padding:5px 14px;background:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.exh button{min-height:32px;padding:0 10px;font-size:13px}
+.task{background:var(--task);border-radius:14px;padding:16px 18px}
+.task h3{margin:0 0 6px;font-size:17px}.task p:last-child,.task ul:last-child{margin-bottom:0}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.ed{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code);height:clamp(300px,50vh,580px)}
+#gut,.hl,#code{font:15px/1.6 "JetBrains Mono",monospace;padding-top:12px;padding-bottom:12px;margin:0;tab-size:4}
+#gut{padding-left:10px;padding-right:8px;text-align:right;color:var(--mut);overflow:hidden;user-select:none;background:var(--soft);min-width:3.2em}
+#gut b{color:#fff;background:var(--bad);border-radius:4px;font-weight:600}
+.edin{position:relative;overflow:hidden}
+.hl,#code{position:absolute;inset:0;padding-left:12px;padding-right:12px;white-space:pre;overflow:auto}
+.hl{pointer-events:none;color:var(--ink);overflow:hidden}
+#code{border:0;resize:none;background:transparent;color:transparent;caret-color:var(--ink);outline:none;width:100%;height:100%}
+#code::selection{background:color-mix(in srgb,var(--accent) 35%,transparent);color:transparent}
+.t-k{color:var(--k);font-weight:600}.t-s{color:var(--s)}.t-n{color:var(--n)}.t-c{color:var(--c);font-style:italic}.t-f{color:var(--fn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btns .sp{flex:1}
+.kbd{font-size:13px;color:var(--mut);align-self:center}
+.hint{background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:15px}
+.con{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px;background:var(--card)}
+.ch{font-size:13px;color:var(--mut);margin:0 0 4px}
+.out{margin:0 0 4px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+.mut{color:var(--mut);margin:0}
+.err,.fail{background:var(--badbg);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.err b,.fail b{color:var(--bad)}
+.err pre,.fail pre,.sol pre{margin:6px 0;font:14px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.err p{margin:6px 0 0;font-size:15px}
+.err details{font-size:13px;color:var(--mut);margin-top:6px}
+.win{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:14px 16px;margin:0 0 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.win b{font:400 26px/1.1 var(--title),"ZCOOL KuaiLe",sans-serif}.win span{flex:1}
+.win button{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink);font-weight:700}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.sol{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.rtable{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:8px;margin:4px 0 8px}
+.rtable table{font:14px/1.4 "JetBrains Mono",monospace}
+.rtable th{position:sticky;top:0;background:var(--soft);color:var(--ink)}
+.rtable td,.rtable th{padding:6px 10px;white-space:nowrap}
+.quiz{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 16px;min-height:52px;border-radius:12px;font-size:16px}
+.opt .l{font:700 15px "JetBrains Mono",monospace;color:var(--mut);flex:none;padding-top:2px}
+.opt pre{margin:0;font:15px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap}
+.opt.right{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 14%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.sbin{width:100%;height:90px;font:15px "JetBrains Mono",monospace;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--code);color:var(--ink)}
+/* 卡片、成就、分享 */
+.search{width:100%;max-width:420px;font:16px "Noto Sans SC",sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:18px;min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.kc h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.kc h4 span{color:var(--mut);font:500 13px "JetBrains Mono",monospace}
+.kc.locked{opacity:.45}.kc.locked p{filter:blur(3px);user-select:none}
+.kc p{margin:0}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.bd{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bd svg{flex:none}.bd.off{opacity:.45}.bd.off svg{filter:grayscale(1)}
+.bd b{display:block}.bd span{font-size:14px;color:var(--mut)}
+#share-canvas{width:100%;max-width:420px;height:auto;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:block}
+.share{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:9;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.loading{padding:80px 20px;text-align:center;color:var(--mut)}
+@media(max-width:900px){.pgrid,.hero,.intro,.share{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#gut,.hl,#code{font-size:16px}.kbd{display:none}.crumb{flex-basis:100%;order:3}.stats{gap:18px}
+  table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}
+  table.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

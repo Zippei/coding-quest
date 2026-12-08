@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>码上闯关</title>
+<meta name="description" content="零基础学编程的闯关游戏：Python、JavaScript、SQL、Java、C++，代码在浏览器里直接运行，不用安装任何东西。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* 部署后改成你自己的地址：url 会印在分享卡片上，repo 是 GitHub 仓库地址 */
+  window.SITE = { url: 'https://zippei.github.io/code-quest/', repo: 'https://github.com/Zippei/code-quest' };
+</script>
+</head>
+<body>
+<main id="view"><div class="loading">正在载入……</div></main>
+
+<section id="v-play" hidden>
+  <div class="pbar2">
+    <button class="ghost" id="back">← 地图</button>
+    <div class="crumb" id="crumb"></div>
+    <span class="pys" role="status"></span>
+    <button class="ghost" id="prev">上一关</button>
+    <button class="ghost" id="next">下一关</button>
+  </div>
+  <div class="pgrid">
+    <article class="lesson" id="lesson"></article>
+    <div id="work">
+      <div id="editor-area">
+        <div class="ed"><pre id="gut" aria-hidden="true">1</pre><div class="edin"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="代码编辑器"></textarea></div></div>
+        <div class="btns">
+          <button id="run">运行</button>
+          <button class="pri" id="sub">提交检查</button>
+          <button id="hnt">提示</button>
+          <button id="ans">看答案</button>
+          <span class="sp"></span>
+          <span class="kbd">Ctrl+Enter 运行</span>
+          <button id="rst">重置代码</button>
+        </div>
+        <div class="hint" id="hint" hidden></div>
+      </div>
+      <div class="con" id="con" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="runners.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

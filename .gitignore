@@ -1,0 +1,8 @@
+# 构建产物：由 tools/build.py 生成，GitHub Actions 部署时会重新生成
+site/data/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude/
