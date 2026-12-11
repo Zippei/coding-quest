@@ -90,7 +90,7 @@ function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeou
 const dots = n => '●'.repeat(n) + '○'.repeat(5 - n);
 async function loadLang(lang) {
   if (!DATA[lang]) {
-    const r = await fetch(`data/${lang}.json`);
+    const r = await fetch(`data/${lang}.json?v=${SITE.v}`);
     if (!r.ok) throw new Error('数据加载失败');
     DATA[lang] = await r.json();
   }
@@ -617,7 +617,7 @@ async function route() {
   }
 }
 addEventListener('hashchange', route);
-fetch('data/courses.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(c => {
+fetch(`data/courses.json?v=${SITE.v}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(c => {
   COURSES = c.filter(x => x.levels > 0);
   route();
 }).catch(() => { view.innerHTML = '<div class="loading">课程数据没有载入成功，请刷新页面。如果是在本地打开，先运行 python tools/build.py。</div>' });

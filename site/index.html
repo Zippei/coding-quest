@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=__V__">
 <script>
   /* 部署后改成你自己的地址：url 会印在分享卡片上，repo 是 GitHub 仓库地址 */
-  window.SITE = { url: 'https://zippei.github.io/coding-quest/', repo: 'https://github.com/Zippei/coding-quest' };
+  /* v 是版本号：发布时自动换成本次提交的编号，让浏览器每次更新后都拿到新文件 */
+  window.SITE = { v: '__V__', url: 'https://zippei.github.io/coding-quest/', repo: 'https://github.com/Zippei/coding-quest' };
 </script>
 </head>
 <body>
@@ -47,8 +48,8 @@
 </section>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="runners.js"></script>
-<script src="maps.js"></script>
-<script src="app.js"></script>
+<script src="runners.js?v=__V__"></script>
+<script src="maps.js?v=__V__"></script>
+<script src="app.js?v=__V__"></script>
 </body>
 </html>

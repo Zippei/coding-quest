@@ -96,7 +96,7 @@ class JSRunner extends Base {
   constructor() { super('javascript') }
   async load() {
     this.set('loading', '正在准备 JavaScript');
-    const [h, a] = await Promise.all([fetch('js-harness.js').then(r => r.text()), fetch(CDN.acorn).then(r => r.text())]);
+    const [h, a] = await Promise.all([fetch('js-harness.js?v=' + ((window.SITE && SITE.v) || '')).then(r => r.text()), fetch(CDN.acorn).then(r => r.text())]);
     this.src = a + '\n;' + h;
     this.set('ready', 'JavaScript 已就绪');
   }

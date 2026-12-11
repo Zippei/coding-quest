@@ -32,6 +32,8 @@ jobs:
         run: python tools/build.py
         env:
           PYTHONIOENCODING: utf-8
+      - name: 给网页文件加上版本号，避免浏览器用旧缓存
+        run: sed -i "s/__V__/${GITHUB_SHA::7}/g" site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
