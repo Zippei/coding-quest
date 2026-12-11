@@ -145,6 +145,8 @@ body[data-course=javascript] .nd.open text{fill:#f7df1e}
 .task{background:var(--task);border-radius:14px;padding:16px 18px}
 .task h3{margin:0 0 6px;font-size:17px}.task p:last-child,.task ul:last-child{margin-bottom:0}
 .note{font-size:14px;color:var(--mut);margin-top:12px}
+.autoin{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--card) 70%,transparent);font-size:15px}
+.inpbox{color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin-bottom:10px}
 .ed{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--code);height:clamp(300px,50vh,580px)}
 #gut,.hl,#code{font:15px/1.6 "JetBrains Mono",monospace;padding-top:12px;padding-bottom:12px;margin:0;tab-size:4}
 #gut{padding-left:10px;padding-right:8px;text-align:right;color:var(--mut);overflow:hidden;user-select:none;background:var(--soft);min-width:3.2em}

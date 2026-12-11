@@ -222,7 +222,7 @@ function helpers(code, res) {
 }
 
 function runLevel(code, check, inputs, mode) {
-  const r = runUser(code, inputs, true);
+  const r = runUser(code, inputs, false);
   const res = { out: r.out.slice(0, 20000), err: r.err, ok: null, fail: null };
   if (mode !== 'check') return res;
   if (r.err) { res.ok = false; res.fail = '代码运行出错了，先把下面的错误修好。'; return res }

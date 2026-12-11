@@ -12,6 +12,7 @@ const md = t => String(t || '').split(/\n\s*\n/).map(p => {
 }).join('');
 const view = $('#view');
 const LANG_LABEL = { python: 'Python', javascript: 'JavaScript', sql: 'SQL', java: 'Java', cpp: 'C++' };
+const READ_WORD = {python:'input()',javascript:'input()',java:'Scanner',cpp:'cin'};
 const CODE_LANG = { python: 'python', javascript: 'js', sql: 'sql', java: 'java', cpp: 'cpp' };
 const RANKS = {
   python: ['蛇蛋', '破壳小蛇', '草丛游蛇', '林间青蛇', '山谷蟒蛇', '巨蟒'],
@@ -451,8 +452,8 @@ ${lang === 'sql' ? '<p>可以直接查询 SQL 课里那几张案件表。</p>' :
       h += `<div class="task"><h3>${inl(L.q)}</h3></div><div class="quiz" id="quiz">${L.opts.map((o, k) => { const t = o.trim(), isCode = t.startsWith('`') && t.endsWith('`'); return `<button class="opt" data-k="${k}"><span class="l">${'ABCDE'[k]}</span>${isCode ? `<pre>${esc(t.slice(1, -1).replace(/\\n/g, '\n'))}</pre>` : `<span>${inl(t)}</span>`}</button>` }).join('')}</div>`;
     } else {
       if (L.ex) h += `<div class="ex"><div class="exh">例子</div><pre>${highlight(L.ex, CODE_LANG[lang])}</pre>${exampleOut(L, lang)}</div>`;
-      h += `<div class="task"><h3>任务${L.type === 'fix' ? '：找出并修好 bug' : ''}</h3>${md(L.task)}</div>`;
-      if (L.inp && L.inp.length && lang !== 'sql') h += `<p class="note">点“运行”时，程序会依次读到：${L.inp.map(x => '<code>' + esc(x) + '</code>').join('、')}。提交时还会换几组输入来检查。</p>`;
+      const autoIn = L.inp && L.inp.length && lang !== 'sql' ? `<p class="autoin"><b>这一关会自动替你输入：</b>${L.inp.map(x => '<code>' + esc(x) + '</code>').join('、')}<br>你不用自己打字，程序每读一次输入（${READ_WORD[lang]}），就依次拿到一个。提交时还会换几组别的输入来检查，所以不能把答案写死。</p>` : '';
+      h += `<div class="task"><h3>任务${L.type === 'fix' ? '：找出并修好 bug' : ''}</h3>${md(L.task)}${autoIn}</div>`;
       $('#hint').innerHTML = '<b>提示：</b>' + inl(L.hint);
       ta.value = cs(lang).code[L.key] ?? L.start;
     }
@@ -538,9 +539,10 @@ function bindWin(lang, i) {
 function errHtml(e) {
   return `<div class="err"><b>${e.line ? `第 ${e.line} 行出错` : '出错了'}：${esc(e.type)}</b><pre>${esc(e.msg)}${e.text ? '\n→ ' + esc(e.text) : ''}</pre>${e.tip ? `<p>${esc(e.tip)}</p>` : ''}${e.full ? `<details><summary>完整报错</summary><pre>${esc(e.full)}</pre></details>` : ''}</div>`;
 }
-function render(r, mode) {
+function render(r, mode, inputs) {
   const lang = CUR.lang, L = lvl(), st = cs(lang);
   let h = '';
+  const shownIn = lang !== 'sql' && inputs && inputs.length ? `<p class="ch">${sandbox ? '你填的输入' : '自动输入的内容（不是程序打印的）'}</p><pre class="out inpbox">${esc(inputs.join('\n'))}</pre>` : '';
   if (mode === 'check' && L) {
     if (r.ok) {
       const xp = st.peek[L.key] ? Math.round(xpOf(L) / 2) : xpOf(L);
@@ -556,7 +558,8 @@ function render(r, mode) {
   if (r.err) { errLine = r.err.line || 0; if (L) { st.errs[L.key] = 1; save() } h += errHtml(r.err) } else errLine = 0;
   if (r.table) h += `<p class="ch">查询结果</p>${tableHtml(r.table)}`;
   if (r.note) h += `<p class="mut">${esc(r.note)}</p>`;
-  if (!r.table) h += r.out ? `<p class="ch">输出</p><pre class="out">${esc(r.out)}</pre>` : (r.err || r.note ? '' : '<p class="mut">（没有输出）</p>');
+  h += shownIn;
+  if (!r.table) h += r.out ? `<p class="ch">输出（你的代码打印出来的）</p><pre class="out">${esc(r.out)}</pre>` : (r.err || r.note ? '' : `<p class="ch">输出</p><p class="mut">（没有输出：代码里还没有 ${lang === 'python' ? 'print' : lang === 'javascript' ? 'console.log' : lang === 'java' ? 'System.out.println' : 'cout'} 打印任何东西）</p>`);
   if (mode === 'run' && L && !sandbox && !r.err && !isDone(lang, CUR.i)) h += `<p class="mut" style="margin-top:10px">这只是运行看结果，还<b>没算过关</b>。觉得没问题，就点「提交检查」。</p>`;
   con.innerHTML = h; paint();
   if (r.ok) bindWin(lang, CUR.i);
@@ -570,7 +573,7 @@ async function run(mode) {
     let inputs = L ? L.inp : [];
     if (sandbox) { const sb = $('#sbin'); inputs = sb ? sb.value.split('\n').filter((x, k, a) => x !== '' || k < a.length - 1) : [] }
     const r = await R.run({ level: L || { check: '', sol: '', inp: inputs }, code: ta.value, mode: sandbox ? 'run' : mode, inputs });
-    render(r, sandbox ? 'run' : mode);
+    render(r, sandbox ? 'run' : mode, inputs);
   } catch (e) {
     con.innerHTML = `<div class="err"><b>运行环境没有加载成功</b><p>检查网络后，点上方红色的状态按钮重试。</p><pre>${esc(e.message || e)}</pre></div>`;
   } finally { busy = false; $('#run').disabled = $('#sub').disabled = false }

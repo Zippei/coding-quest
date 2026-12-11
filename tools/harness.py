@@ -250,7 +250,7 @@ def _helpers(code, out, ns):
 
 
 def run_level(code, check, inputs, mode):
-    out, ns, err = _exec(code, inputs)
+    out, ns, err = _exec(code, inputs, echo=False)
     res = {"out": out[:20000], "err": err, "ok": None, "fail": None}
     if mode != "check":
         return res
